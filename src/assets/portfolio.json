@@ -10,7 +10,7 @@
     },{
         "name": "basic-crud-app",
         "liveUrl": "https://basic-crud-app-three.vercel.app/",
-        "tags": ["React", "TailwindCSS", "Vite", "Vercel", "Fly.io", "Flowbite", "REST API", "Fullstack", "Go"]
+        "tags": ["React", "Vite","REST API", "Go"]
     },{
         "name": "moxvault-basic",
         "liveUrl": "https://justin-care.github.io/moxvault-basic/",
@@ -18,6 +18,6 @@
     },{
         "name": "polyglot",
         "caseStudyUrl": "https://github.com/justin-care/polyglot/blob/main/docs/case-study.md",
-        "tags": ["Go", "Chi", "Hexagonal Architecture", "Clean Architecture", "DDD", "Text-to-Speech", "Speech-to-Text"]
+        "tags": ["Go", "Hexagonal Architecture", "Testing"]
     }
 ]

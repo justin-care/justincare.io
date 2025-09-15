@@ -16,8 +16,8 @@ function App() {
   },[])
 
   return (
-    <div className="wrapper h-screen container mx-auto px-4 dark:text-slate-100">
-      <Header darkMode={darkMode} setDarkMode={setDarkMode} />
+    <div className="min-h-screen bg-gradient-to-b from-[#0b1220] via-[#0b1628] to-[#0e1a2f] text-slate-100">
+      <Header />
       <MainContent/>
       <Footer />
     </div>

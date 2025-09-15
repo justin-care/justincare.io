@@ -1,62 +1,35 @@
-import { useState } from "react";
+
+import {FaBriefcase , FaGithub} from 'react-icons/fa'
+import {FaArrowUpRightDots} from 'react-icons/fa6'
 
 const ProjectCard = ({ name, description, liveUrl, tags, githubUrl, caseStudyUrl }) => {
-  const [isExpanded, setIsExpanded] = useState(false);
-  const descriptionCharacterLimit = 100;
-
-  const toggleExpand = () => {
-    setIsExpanded(!isExpanded);
-  };
-
-  const getLiveUrl = () => {
-    if(liveUrl === "https://justincare.io/"){
-      return (<a href="#header" className="px-4 py-2 text-white bg-blue-500 hover:bg-blue-600 rounded-md">View Live Demo</a>);
-    } else if(liveUrl === null){
-      return "";
-    } else{
-      return (<a href={liveUrl} target="_blank" rel="noopener noreferrer" className="px-4 py-2 text-white bg-blue-500 hover:bg-blue-600 rounded-md">View Live Demo</a>);
-    }
-  }
 
   return (
-    <div role="button" tabIndex={0} aria-expanded={isExpanded} className={`relative ${isExpanded ? "fixed inset-0 z-50 flex items-center justify-center bg-white max-w-80" : "w-80 h-60"} rounded-lg shadow-lg border border-gray-300 dark:border-gray-600 p-4 bg-gray-100 dark:bg-gray-800 transition-all duration-300 ease-in-out transform ${isExpanded ? "scale-100" : "hover:scale-105"}`}onClick={toggleExpand} onKeyDown={(e) => {if (e.key === "Enter" || e.key === " ") {toggleExpand();}}}>
-      {isExpanded ? (
-        <div className="flex flex-col items-center justify-center gap-6 p-4">
-          <h2 className="text-3xl font-bold font-teko tracking-widest">{name}</h2>
-          <p className="text-lg text-center">{description}</p>
-          <div className="flex flex-wrap gap-2 justify-center">
-            {tags.map((tag, index) => (
-              <span key={index} className="px-3 py-1.5 font-bold text-sm bg-blue-200 text-blue-800 rounded-full user-select-none">
-                {tag}
-              </span>
-            ))}
-          </div>
-          <div className="flex flex-row flex-wrap gap-4 justify-center mt-4">
-            {
-                getLiveUrl()
-            }
-            <a href={githubUrl} target="_blank" rel="noopener noreferrer" className="px-4 py-2  text-white bg-blue-500 hover:bg-blue-600 rounded-md">View Repo</a>
-            {
-                caseStudyUrl ? <a href={caseStudyUrl} target="_blank" rel="noopener noreferrer" className="px-4 py-2 text-white bg-blue-500 hover:bg-blue-600 rounded-md">View Case Study</a> : null
-            }
-          </div>
-          <button onClick={(e) => {e.stopPropagation();toggleExpand();}}className="absolute top-4 right-4 text-gray-600 hover:text-gray-900">✕</button>
+    <div className={`rounded-2xl border border-slate-800 bg-white/5 backdrop-blur-sm shadow-sm p-5 transition hover:-translate-y-0.5 hover:shadow-md`}>
+        <div className="flex items-center gap-2 text-xs text-slate-400">
+            <FaBriefcase className="h-4 w-4"/> Case Study
         </div>
-      ) : (
-        <div className="flex flex-col justify-between h-full cursor-pointer">
-          <h3 className="text-3xl font-bold text-center font-teko tracking-widest">{name}</h3>
-          <div className="flex flex-wrap gap-2 justify-center">
-            {tags.map((tag, index) => (
-              <span key={index} className="px-3 py-1.5 font-bold text-sm bg-blue-200 text-blue-800 rounded-full user-select-none">
-                {tag}
-              </span>
+        <h3 className="mt-2 text-lg font-semibold text-white">{name}</h3>
+        <p className="mt-1 text-sm text-slate-300">{description}</p>
+        <div className="mt-3 flex flex-wrap gap-2">
+            {tags.map((t) => (
+                <Tag key={t}>{t}</Tag>
             ))}
-          </div>
-          <p className="text-sm text-gray-700 dark:text-gray-300 text-center">{description.substring(0, descriptionCharacterLimit)}{description.length > descriptionCharacterLimit ? "..." : ""}</p>
         </div>
-      )}
+        <div className="mt-4 flex items-center gap-4 text-sm">
+            <a className={`inline-flex items-center gap-1 font-medium hover:opacity-80 ${liveUrl === null ? 'anchor-disabled' : ''}`} target="_blank" rel="noopener noreferrer" disabled={liveUrl === null} href={liveUrl}>View <FaArrowUpRightDots  className="h-4 w-4"/></a>
+            <a className="inline-flex items-center gap-1 font-medium hover:opacity-80" href={githubUrl} target="_blank" rel="noopener noreferrer">GitHub <FaGithub className="h-4 w-4"/></a>
+        </div>
     </div>
   );
 };
+
+const Tag = ({ children }) => {
+    return (
+        <span className="rounded-full border border-blue-500/20 bg-blue-500/10 px-3 py-1 text-xs font-medium text-blue-200">
+          {children}
+        </span>
+    );
+}
 
 export default ProjectCard;

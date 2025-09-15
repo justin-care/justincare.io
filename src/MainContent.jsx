@@ -1,7 +1,11 @@
 import { useEffect, useState } from "react"
 import { Disclosure, DisclosureButton, DisclosurePanel } from "@headlessui/react";
-import {FaChevronDown, FaGithub, FaLinkedin, FaBook} from 'react-icons/fa'
+import {FaChevronDown} from 'react-icons/fa'
+import {FaArrowUpRightDots} from 'react-icons/fa6'
 import {LiaChevronDownSolid} from 'react-icons/lia'
+import {CiMail} from 'react-icons/ci'
+import Container from "./Container";
+import Button from "./Button";
 import ProjectCard from "./ProjectCard";
 import axios from "axios";
 import ResumeItems from "./ResumeItems";
@@ -61,113 +65,107 @@ const MainContent = () => {
       
 
     return (
-        <main className="main-content w-full flex-1 flex flex-col mt-4 gap-4 text-2xl">
-            <section id="welcome" className="w-full mb-8"></section>
-            <section id="about" className="w-full flex flex-col gap-4 mb-8 p-6" >
-                <h1 className="text-5xl font-bold mb-4 font-teko tracking-wider">About Me:</h1>
-                <div className="flex xsm:flex-col md:flex-row xsm:items-center justify-center xsm:gap-4 md:gap-24">
-                    <img src={meImg} alt="it's me, justin" className="md:w-1/4 md:h-1/4 xsm:w-1/2 xsm:h-1/2 rounded-md shadow-lg" />
-                    <div className="flex flex-col gap-6 md:w-1/2 text-2xl">
-                        <p className=" leading-10">Hello, and welcome to justincare.io!</p>
-                        <p className=" leading-10">I'm Justin, and I've spent the last decade+ as a Frontend Engineer of various stripes.</p>
-                        <p className=" leading-10">This is a place for me to house and display various projects that I'm working/worked on. A sort of digital portfolio and resume if you will.</p>
-                        <p className=" leading-10">You can find me on my <button className="mx-2 rounded-sm bg-blue-500 hover:bg-blue-200 focus:bg-blue-200 text-slate-100 hover:text-slate-800 focus:text-slate-800 px-2 pb-2" tabIndex={-1}><a href={urls.github} target="_blank">Github<FaGithub className="inline-block text-3xl ml-2" /></a></button> and <button className="mx-2 rounded-sm bg-blue-500 hover:bg-blue-200 focus:bg-blue-200 text-slate-100 hover:text-slate-800 focus:text-slate-800 px-2 pb-2" tabIndex={-1}><a href={urls.linkedin} target="_blank">LinkedIn<FaLinkedin className="inline-block text-3xl ml-2" /></a></button> profiles.</p>
-                        <p className=" leading-10">And, if by chance, you accidentally came to this site looking for my writing/books, you can head over to <button className="mx-2 rounded-sm bg-blue-500 hover:bg-blue-200 focus:bg-blue-200 text-slate-100 hover:text-slate-800 focus:text-slate-800 px-2 pb-2 items-center" tabIndex={-1} target="_blank"><a href={urls.personal} target="_blank">my other site<FaBook className="inline-block text-3xl ml-2" /></a></button>.</p>
+        <main className="">
+            <section id="home" className="relative">
+                <Container className="grid items-center gap-10 py-16 md:grid-cols-2 md:py-24">
+                <div>
+                    <h1 className="mt-4 text-4xl font-bold leading-tight tracking-tight md:text-5xl text-white">
+                    Building high-performance interfaces for complex ideas.
+                    </h1>
+                    <p className="mt-4 max-w-prose text-base text-slate-300">
+                    13+ years building frontends for media, simulations, and XR—turning complex ideas into clear, scalable experiences.
+                    </p>
+                    <div className="mt-6 flex flex-wrap gap-3">
+                    <Button href="#work">View GitHub <FaArrowUpRightDots className="h-4 w-4"/></Button>
+                    <a href="mailto:care.justin@gmail.com" className="inline-flex items-center gap-2 rounded-2xl border border-slate-700 px-5 py-3 text-sm font-semibold hover:shadow-md">
+                        Get in touch <CiMail className="h-4 w-4"/>
+                    </a>
                     </div>
                 </div>
+                <div className="flex items-center justify-center">
+                    <img src={meImg} alt="Justin Care" className="max-w-xs rounded-xl object-cover"/>
+                </div>
+                </Container>
             </section>
-            <section id="skills" className="w-full min-h-80 flex flex-col my-4 mb-8 bg-slate-200 dark:bg-slate-800 rounded-md px-6">
-            <h1 className="text-3xl font-bold mt-8 font-teko tracking-wider mb-4">Recent Project Skills:</h1>
-                        <div className="flex flex-row flex-wrap w-full text-center justify-start gap-2">
-                            <p className="text-2xl md:w-56 xsm:w-full sm:w-full py-4">Go</p>
-                            <p className="text-2xl md:w-56 xsm:w-full sm:w-full py-4">Chi</p>
-                            <p className="text-2xl md:w-56 xsm:w-full sm:w-full py-4">Hexagonal Architecture</p>
-                            <p className="text-2xl md:w-56 xsm:w-full sm:w-full py-4">Speech-to-Text</p>
-                            <p className="text-2xl md:w-56 xsm:w-full sm:w-full py-4">React</p>
-                            <p className="text-2xl md:w-56 xsm:w-full sm:w-full py-4">TailwindCSS</p>
-                            <p className="text-2xl md:w-56 xsm:w-full sm:w-full py-4">Vite</p>
-                            <p className="text-2xl md:w-56 xsm:w-full sm:w-full py-4">Fly.io</p>
-                            <p className="text-2xl md:w-56 xsm:w-full sm:w-full py-4">REST API</p>
+            
+            <section id="work" className="scroll-mt-24 border-t border-slate-800/80 py-16 md:py-24">
+                <Container>
+                    <div className="flex items-end justify-between">
+                        <div>
+                        <h2 className="text-2xl font-bold tracking-tight md:text-3xl text-white">Selected Work</h2>
+                        <p className="mt-2 text-sm text-slate-400">Production interfaces, prototypes, and experiments.</p>
                         </div>
-            </section>
-            <section id="projects" className="w-full min-h-80 flex flex-col my-4 mb-14 p-6">
-            <h1 className="text-5xl font-bold font-teko tracking-wider">The short, TLDR; version:</h1>
-                <p className=" leading-10">I worked as an "Interactive Developer" for the same company for almost 13 years.</p>
-                <span className=" leading-10 italic">What is an Interactive Developer you ask?</span>
-                <p className=" leading-10">Essentially, I was a specialized, singular Frontend Developer on a media team. I worked on a variety of projects, from VR/AR prototypes, to simulations, all the way down to your basic "<span className="italic">click a series of images to view related text and images in a modal</span>" kind of thing.</p>
-                <p className=" leading-10 mb-6">That being said, I'm not able to display most or any of that work, given it was all internal, for a former employer. In lieu of that, I'll be working on new projects that I can share on this site. If you'd like to view my detailed resume, click <ResumeButton /> to download the file, or keep scrolling to view it here.</p>
-                <h1 className="text-5xl font-bold mb-6 mt-8 font-teko tracking-wider">Projects:</h1>
-                <p className=" leading-10 mb-6 xsm:mb-10">This section is supposed to be for projects that I've worked on, and it is, but they are still mainly just my own personal projects 👀 😮‍💨, at least the ones that are publically available on GitHub.</p>
-                <div className="projects-container flex flex-row flex-wrap xsm:justify-center md:justify-start align-center gap-8">
-                    {repoData.map((repo, index) => (
-                        <ProjectCard key={index} name={repo.name} description={repo.description} liveUrl={repo.liveUrl} tags={repo.tags || []} githubUrl={repo.html_url} caseStudyUrl={repo.caseStudyUrl}/>
-                    ))}
                     </div>
+                    <div id="work" className="mt-8 grid gap-6 md:grid-cols-3">
+                        {repoData.map((repo, index) => (
+                            <ProjectCard key={index} name={repo.name} description={repo.description} liveUrl={repo.liveUrl} tags={repo.tags || []} githubUrl={repo.html_url} caseStudyUrl={repo.caseStudyUrl} />
+                        ))}
+                    </div>
+                </Container>
             </section>
-            <section id="resume" className="w-full min-h-80 flex flex-col gap-4 bg-slate-200 dark:bg-slate-800 rounded-md p-6">
-                <Resume />
+            
+            <section id="work-history" className="border-t border-slate-800/80 py-16 md:py-24">
+                <Container>
+                <h2 className="text-2xl font-bold tracking-tight md:text-3xl text-white">Career History</h2>
+                <p className="mt-2 text-sm text-slate-400">A timeline of my professional roles and responsibilities.</p>
+                <div className="mt-6 divide-y divide-slate-800">
+                    {/* Imagine Learning first */}
+                    <details className="group py-4">
+                    <summary className="flex cursor-pointer list-none items-center justify-between text-lg font-semibold text-white">
+                        Sr. Interactive Developer - Imagine Learning (Jan 2020 – Oct 2024)
+                        <span className="transition group-open:rotate-180">▼</span>
+                    </summary>
+                    <div className="mt-2 text-sm text-slate-300 space-y-2">
+                        <ul className="list-disc pl-5 space-y-1">
+                        <li>Develop and maintain high-quality interactive content for K-12 eLearning curriculum, using Javascript, HTML, and CSS to create custom, engaging, rich media experiences.</li>
+                        <li>Provide comprehensive bug-fixing and maintenance support for current and legacy interactive content.</li>
+                        <li>Develop and maintain interactive content with a focus on reusability, leveraging JSON for dynamic interactives that can be easily updated and customized.</li>
+                        <li>Adhere to design and development standards, ensuring a consistent and visually appealing user experience across various devices and browsers.</li>
+                        <li>Ensure interactive content follows WCAG accessibility guidelines, including color contrast, keyboard navigation, and screen reader accessibility.</li>
+                        <li>Collaborate with cross-functional teams, including design, development, and project management, to deliver high-quality interactive content that aligns with project objectives.</li>
+                        <li>Oversee development of interactive content created by partnered vendors to ensure compliance with accessibility standards, best practices, and corporate technical requirements.</li>
+                        </ul>
+                        <p className="mt-3 font-semibold text-slate-200">Skills:</p>
+                        <div className="mt-2 flex flex-wrap gap-2">
+                        {['Javascript','HTML','CSS','JSON','Accessibility','React','Node.js','Git','Github','Bash','Atlassian Jira'].map((skill) => (
+                            <span key={skill} className="rounded-full bg-blue-500/10 px-3 py-1 text-xs font-medium text-blue-200 border border-blue-500/20">
+                            {skill}
+                            </span>
+                        ))}
+                        </div>
+                    </div>
+                    </details>
+
+                    {/* Glynlyon */}
+                    <details className="group py-4">
+                    <summary className="flex cursor-pointer list-none items-center justify-between text-lg font-semibold text-white">
+                        Sr. Media Technologist - Glynlyon (Nov 2011 – Oct 2020)
+                        <span className="transition group-open:rotate-180">▼</span>
+                    </summary>
+                    <div className="mt-2 text-sm text-slate-300 space-y-2">
+                        <ul className="list-disc pl-5 space-y-1">
+                        <li>Developed and maintained high-quality interactive content for K-12 eLearning curriculum, creating custom, engaging, rich media experiences.</li>
+                        <li>Early work focused on Adobe Flash and ActionScript, later transitioning to modern web technologies including JavaScript, HTML, CSS, and JSON.</li>
+                        <li>Provided comprehensive bug-fixing and maintenance support for both legacy and current interactive content.</li>
+                        <li>Built reusable and dynamic interactive components leveraging XML (in earlier projects) and JSON (in later projects) for easier updates and customization.</li>
+                        <li>Adhered to design and development standards, ensuring a consistent, visually appealing, and accessible user experience across devices and browsers.</li>
+                        <li>Implemented WCAG accessibility guidelines, including color contrast, keyboard navigation, and screen reader compatibility.</li>
+                        <li>Collaborated with cross-functional teams—including design, development, and project management—to deliver interactive content that aligned with project objectives.</li>
+                        </ul>
+                        <p className="mt-3 font-semibold text-slate-200">Skills:</p>
+                        <div className="mt-2 flex flex-wrap gap-2">
+                        {['Adobe Flash','ActionScript','JavaScript','HTML','CSS','JSON','XML','Accessibility','Git','GitHub','Bash','Atlassian Jira'].map((skill) => (
+                            <span key={skill} className="rounded-full bg-blue-500/10 px-3 py-1 text-xs font-medium text-blue-200 border border-blue-500/20">
+                            {skill}
+                            </span>
+                        ))}
+                        </div>
+                    </div>
+                    </details>
+                </div>
+                </Container>
             </section>
         </main>
-    )
-}
-
-const ResumeButton = () => {
-    return (
-        <a href={resumeDoc} download className="mx-2 px-3 pt-1 pb-2 rounded-sm bg-blue-500 text-center text-slate-100 transition duration-150 hover:bg-blue-200 focus:bg-blue-200 hover:text-slate-800 focus:text-slate-800">here</a>
-    )
-}
-
-const Resume = () => {
-    const [accStatus, setAccStatus] = useState([false, false]);
-    const handleAccOpen = (e) => {
-        const index = parseInt(e.target.dataset.index);
-        const newAccStatus = [...accStatus];
-        newAccStatus[index] = !newAccStatus[index];
-        if(e.key){
-            if(e.key === "Enter" || e.key === " "){
-                setAccStatus(newAccStatus);
-            }
-        } else{
-            setAccStatus(newAccStatus);
-        }
-    }
-
-    return (
-        <div className=" flex flex-col gap-8">
-            {
-                ResumeItems.map((item, index) => {
-                    return (
-                        <Disclosure key={index} defaultOpen={index === 0}>
-                            <DisclosureButton data-index={index}  onClick={handleAccOpen} onKeyDown={handleAccOpen} className="flex flex-row items-center gap-2  cursor-pointer mb-2 dark:text-slate-100 w-full">
-                                <div className="flex flex-row justify-between items-center gap-2 pointer-events-none w-full">
-                                    <span className="pointer-events-none font-bold text-4xl font-teko tracking-widest">{item.title}</span>
-                                    {
-                                        accStatus[index] ? <LiaChevronDownSolid className="pointer-events-none rotate-180" /> : <FaChevronDown className="pointer-events-none " />
-                                    }
-                                </div>
-                            </DisclosureButton>
-                            <DisclosurePanel transition className="dark:text-slate-100 origin-top transition duration-200 ease-out data-[closed]:-translate-y-6 data-[closed]:opacity-0 px-6 pb-6 flex flex-col gap-4">
-                                <p className="text-2xl mt-4 font-bold">{item.company}</p>
-                                <p className="text-2xl mb-6 font-bold">{item.dates}</p>
-                                <p className="text-2xl underline">Role</p>
-                                <ul className="list-disc list-inside ">
-                                    {
-                                        item.duties.map((duty, dIndex) => <li key={dIndex} className="mb-2 leading-8">{duty}</li>)
-                                    }
-                                </ul>
-                                <p className="text-2xl underline">Skills</p>
-                                <div className="flex flex-row flex-wrap w-full text-center justify-start gap-2">
-                                    {
-                                        item.skills.map((skill, sIndex) => <p key={sIndex} className="text-2xl md:w-56 xsm:w-full sm:w-full py-4">{skill}</p>)
-                                    }
-                                </div>
-                            </DisclosurePanel>
-                            <div className="w-full h-1 bg-gray-300 dark:bg-slate-800"></div>
-                        </Disclosure>
-                    )
-                })
-            }
-        </div>
     )
 }
 
