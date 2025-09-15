@@ -1,8 +1,8 @@
 import { useState, useEffect } from 'react'
 import { useMediaQuery } from 'react-responsive';
 import {GiHamburgerMenu} from 'react-icons/gi'
+import {GoSun, GoMoon} from 'react-icons/go'
 import {Switch, Popover, PopoverButton, PopoverPanel, CloseButton} from '@headlessui/react'
-import { use } from 'react';
 const Header = ({darkMode ,setDarkMode}) => {
     const [enabled, setEnabled] = useState(false);
     const isMobile = useMediaQuery({ query: '(max-width: 1024px)' })
@@ -35,15 +35,12 @@ const Header = ({darkMode ,setDarkMode}) => {
 const FullMenu = ({enabled, toggleDarkMode}) => {
     return (
         <>
-            <label className='flex flex-row items-center gap-2 text-lg cursor-pointer'>
-                    Toggle Dark Mode
-                <Switch checked={enabled} onChange={toggleDarkMode} className="group inline-flex h-6 w-11 items-center rounded-full bg-gray-200 transition data-[checked]:bg-blue-600">
-                        <span className="size-4 translate-x-1 rounded-full bg-white transition group-data-[checked]:translate-x-6" />
-                </Switch>
-            </label>
-            <button className="text-xl rounded-md px-6 py-2 pb-3 bg-gray-300 dark:bg-slate-800 transition duration-150 hover:bg-gray-400 focus:bg-gray-400 dark:hover:bg-slate-600 dark:focus:bg-slate-600"><a href="#about">About</a></button>
-            <button className="text-xl rounded-md px-6 py-2 pb-3 bg-gray-300 dark:bg-slate-800 transition duration-150 hover:bg-gray-400 focus:bg-gray-400 dark:hover:bg-slate-600 dark:focus:bg-slate-600"><a href="#resume">Resume</a></button>
-            <button className="text-xl rounded-md px-6 py-2 pb-3 bg-gray-300 dark:bg-slate-800 transition duration-150 hover:bg-gray-400 focus:bg-gray-400 dark:hover:bg-slate-600 dark:focus:bg-slate-600"><a href="#projects">Projects</a></button>
+            <button className="text-xl btn btn-ghost p-4" onClick={toggleDarkMode} aria-label="Toggle Dark Mode">
+                {enabled ? <GoSun className="text-2xl" /> : <GoMoon className="text-2xl" />}
+            </button>
+            <button className="text-xl rounded-md px-6 py-2 pb-3 bg-gray-300 dark:bg-slate-800 transition duration-150 hover:bg-gray-400 focus:bg-gray-400 dark:hover:bg-slate-600 dark:focus:bg-slate-600 ml-2" aria-label="About"><a href="#about">About</a></button>
+            <button className="text-xl rounded-md px-6 py-2 pb-3 bg-gray-300 dark:bg-slate-800 transition duration-150 hover:bg-gray-400 focus:bg-gray-400 dark:hover:bg-slate-600 dark:focus:bg-slate-600" aria-label="Resume"><a href="#resume">Resume</a></button>
+            <button className="text-xl rounded-md px-6 py-2 pb-3 bg-gray-300 dark:bg-slate-800 transition duration-150 hover:bg-gray-400 focus:bg-gray-400 dark:hover:bg-slate-600 dark:focus:bg-slate-600" aria-label="Projects"><a href="#projects">Projects</a></button>
         </>
     )
 }

@@ -8,6 +8,16 @@ const ProjectCard = ({ name, description, liveUrl, tags, githubUrl, caseStudyUrl
     setIsExpanded(!isExpanded);
   };
 
+  const getLiveUrl = () => {
+    if(liveUrl === "https://justincare.io/"){
+      return (<a href="#header" className="px-4 py-2 text-white bg-blue-500 hover:bg-blue-600 rounded-md">View Live Demo</a>);
+    } else if(liveUrl === null){
+      return "";
+    } else{
+      return (<a href={liveUrl} target="_blank" rel="noopener noreferrer" className="px-4 py-2 text-white bg-blue-500 hover:bg-blue-600 rounded-md">View Live Demo</a>);
+    }
+  }
+
   return (
     <div role="button" tabIndex={0} aria-expanded={isExpanded} className={`relative ${isExpanded ? "fixed inset-0 z-50 flex items-center justify-center bg-white max-w-80" : "w-80 h-60"} rounded-lg shadow-lg border border-gray-300 dark:border-gray-600 p-4 bg-gray-100 dark:bg-gray-800 transition-all duration-300 ease-in-out transform ${isExpanded ? "scale-100" : "hover:scale-105"}`}onClick={toggleExpand} onKeyDown={(e) => {if (e.key === "Enter" || e.key === " ") {toggleExpand();}}}>
       {isExpanded ? (
@@ -23,7 +33,7 @@ const ProjectCard = ({ name, description, liveUrl, tags, githubUrl, caseStudyUrl
           </div>
           <div className="flex flex-row flex-wrap gap-4 justify-center mt-4">
             {
-                liveUrl === "https://justincare.io/" ? <a href="#header" className="px-4 py-2 text-white bg-blue-500 hover:bg-blue-600 rounded-md">View Live Demo</a> : <a href={liveUrl} target="_blank" rel="noopener noreferrer" className="px-4 py-2 text-white bg-blue-500 hover:bg-blue-600 rounded-md">View Live Demo</a>
+                getLiveUrl()
             }
             <a href={githubUrl} target="_blank" rel="noopener noreferrer" className="px-4 py-2  text-white bg-blue-500 hover:bg-blue-600 rounded-md">View Repo</a>
             {

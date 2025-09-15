@@ -15,5 +15,9 @@
         "name": "moxvault-basic",
         "liveUrl": "https://justin-care.github.io/moxvault-basic/",
         "tags": ["React", "TailwindCSS", "Vite", "Frontend", "MTG", "MVP", "Prototype"]
+    },{
+        "name": "polyglot",
+        "caseStudyUrl": "https://github.com/justin-care/polyglot/blob/main/docs/case-study.md",
+        "tags": ["Go", "Chi", "Hexagonal Architecture", "Clean Architecture", "DDD", "Text-to-Speech", "Speech-to-Text"]
     }
 ]
